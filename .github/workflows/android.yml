@@ -29,23 +29,36 @@ jobs:
    - uses: gradle/actions/setup-gradle@v4
      with:
       gradle-version: '8.9'
+   - uses: actions/cache@v4
+     with:
+      path: ~/.android/debug.keystore
+      key: aaip2lite-development-debug-key-v1
    - name: Fetch and verify pinned native engine
      run: python scripts/bootstrap_native.py
    - name: Compile APK, unit tests, live Java EdgeSearch and lint
      env:
       AAIP2LITE_LIVE_SEARCH: '1'
      run: gradle --no-daemon :app:testDebugUnitTest :app:assembleDebug :app:lintDebug
+   - name: Preserve standard APK
+     run: |
+      mkdir -p packages reports/ci
+      cp app/build/outputs/apk/debug/app-debug.apk packages/AAIP2LITE-0.1.1-alpha-debug.apk
+      cp app/build/reports/lint-results-debug.* reports/ci/ || true
+   - name: Build safe side-by-side preview without uninstalling old app
+     run: |
+      gradle --no-daemon -PsideBySide :app:assembleDebug :app:lintDebug
+      cp app/build/outputs/apk/debug/app-debug.apk packages/AAIP2LITE-0.1.1-preview.apk
    - name: Record APK evidence
      run: |
-      mkdir -p reports/ci
-      sha256sum app/build/outputs/apk/debug/*.apk > reports/ci/apk-sha256.txt
-      cp app/build/reports/lint-results-debug.* reports/ci/ || true
+      sha256sum packages/*.apk > reports/ci/apk-sha256.txt
+      "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --print-certs packages/AAIP2LITE-0.1.1-alpha-debug.apk > reports/ci/signing-certificate.txt
+      "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --print-certs packages/AAIP2LITE-0.1.1-preview.apk >> reports/ci/signing-certificate.txt
    - uses: actions/upload-artifact@v4
      if: always()
      with:
       name: AAIP2LITE-debug-and-evidence
       path: |
-       app/build/outputs/apk/debug/*.apk
+       packages/*.apk
        reports/ci/
        app/build/reports/
        app/build/test-results/

@@ -43,3 +43,8 @@ Progress, decisions, rejected assumptions, research and failed steps: [Activity 
 
 ## 0.1.1 hotfix
 See `reports/edgesearch-live-response.json` and JVM tests for endpoint/schema/routing checks. Native timeout and core/critic behavior still need device testing with the user-selected weights; no model-derived answers are fabricated as a fallback.
+
+### Installing this hotfix without deleting the old app
+The first 0.1.0 APK used a temporary CI debug signing key. A newly generated debug key cannot update that installed package. **Do not uninstall the old app or clear its storage to fix a signature error**: that would delete its private workspaces and imported models.
+
+Use `AAIP2LITE-0.1.1-preview.apk` (`dev.aaip2lite.preview`) to install alongside the original safely. It has separate storage: choose a workspace and select the model files again. The original app/data remain untouched. `AAIP2LITE-0.1.1-alpha-debug.apk` has the original package ID and is included for clean installations only unless the signing key matches. A development-key cache now reduces future debug-key churn, but it is not a permanent production signing solution. Proper stable production signing/migration remains a separate acceptance gate.

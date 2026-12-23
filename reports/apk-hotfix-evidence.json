@@ -1,0 +1,11 @@
+{
+  "run_id": 51399323088,
+  "url": "https://github.com/alisport1384/AAIP2LITE/actions/runs/51399323088",
+  "source_commit": "4d804b90940d45ecedd6beb3d751a151ed47d55a",
+  "conclusion": "success",
+  "apk_bytes": 25104293,
+  "sha256": "171eeed2e1335efb47f6d879414efe7be429fefcf54298a7e68c5d998c2a4007",
+  "checksum_verified_against_ci": true,
+  "device_tested": false,
+  "semantic_quality_certified": false
+}
