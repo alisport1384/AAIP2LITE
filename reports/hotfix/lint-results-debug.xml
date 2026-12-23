@@ -65,11 +65,11 @@
         explanation="When calling `TextView#setText`&#xA;* Never call `Number#toString()` to format numbers; it will not handle fraction separators and locale-specific digits properly. Consider using `String#format` with proper format specifications (`%d` or `%f`) instead.&#xA;* Do not pass a string literal (e.g. &quot;Hello&quot;) to display text. Hardcoded text can not be properly translated to other languages. Consider using Android resource strings instead.&#xA;* Do not build messages by concatenating text chunks. Such messages can not be properly translated."
         url="https://developer.android.com/guide/topics/resources/localization.html"
         urls="https://developer.android.com/guide/topics/resources/localization.html"
-        errorLine1=" private void beginProgress(){long start=SystemClock.elapsedRealtime();progressTick=new Runnable(){public void run(){if(!busy||destroyed)return;int[] p=NativeEngine.progress();status.setText(phase+&quot; · کل &quot;+((SystemClock.elapsedRealtime()-start)/1000)+&quot;ثانیه · ورودی &quot;+p[0]+&quot;/&quot;+p[1]+&quot; · خروجی &quot;+p[2]+&quot; توکن&quot;);if(liveOutput!=null&amp;&amp;phase.startsWith(&quot;هسته&quot;)&amp;&amp;p[2]&gt;0)liveOutput.setText(&quot;خروجی زندهٔ هسته (هنوز کامل نیست):\n&quot;+NativeEngine.partialText());progressHandler.postDelayed(this,1000);}};progressHandler.post(progressTick);}"
-        errorLine2="                                                                                                                                                                                               ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        errorLine1=" private void beginProgress(){long start=SystemClock.elapsedRealtime();progressTick=new Runnable(){public void run(){if(!busy||destroyed)return;int[] p=NativeEngine.progress();status.setText(phase+&quot; · کل &quot;+((SystemClock.elapsedRealtime()-start)/1000)+&quot;ثانیه · ورودی &quot;+p[0]+&quot;/&quot;+p[1]+&quot; · بازاستفاده &quot;+p[3]+&quot; · خروجی &quot;+p[2]+&quot; توکن&quot;);if(liveOutput!=null&amp;&amp;phase.startsWith(&quot;هسته&quot;)&amp;&amp;p[2]&gt;0)liveOutput.setText(&quot;خروجی زندهٔ هسته (هنوز کامل نیست):\n&quot;+NativeEngine.partialText());progressHandler.postDelayed(this,1000);}};progressHandler.post(progressTick);}"
+        errorLine2="                                                                                                                                                                                               ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="/home/runner/work/AAIP2LITE/AAIP2LITE/app/src/main/java/dev/aaip2lite/MainActivity.java"
-            line="78"
+            line="81"
             column="192"/>
     </issue>
 
@@ -83,12 +83,12 @@
         explanation="When calling `TextView#setText`&#xA;* Never call `Number#toString()` to format numbers; it will not handle fraction separators and locale-specific digits properly. Consider using `String#format` with proper format specifications (`%d` or `%f`) instead.&#xA;* Do not pass a string literal (e.g. &quot;Hello&quot;) to display text. Hardcoded text can not be properly translated to other languages. Consider using Android resource strings instead.&#xA;* Do not build messages by concatenating text chunks. Such messages can not be properly translated."
         url="https://developer.android.com/guide/topics/resources/localization.html"
         urls="https://developer.android.com/guide/topics/resources/localization.html"
-        errorLine1=" private void beginProgress(){long start=SystemClock.elapsedRealtime();progressTick=new Runnable(){public void run(){if(!busy||destroyed)return;int[] p=NativeEngine.progress();status.setText(phase+&quot; · کل &quot;+((SystemClock.elapsedRealtime()-start)/1000)+&quot;ثانیه · ورودی &quot;+p[0]+&quot;/&quot;+p[1]+&quot; · خروجی &quot;+p[2]+&quot; توکن&quot;);if(liveOutput!=null&amp;&amp;phase.startsWith(&quot;هسته&quot;)&amp;&amp;p[2]&gt;0)liveOutput.setText(&quot;خروجی زندهٔ هسته (هنوز کامل نیست):\n&quot;+NativeEngine.partialText());progressHandler.postDelayed(this,1000);}};progressHandler.post(progressTick);}"
-        errorLine2="                                                                                                                                                                                                                                                                                                                                                                                             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        errorLine1=" private void beginProgress(){long start=SystemClock.elapsedRealtime();progressTick=new Runnable(){public void run(){if(!busy||destroyed)return;int[] p=NativeEngine.progress();status.setText(phase+&quot; · کل &quot;+((SystemClock.elapsedRealtime()-start)/1000)+&quot;ثانیه · ورودی &quot;+p[0]+&quot;/&quot;+p[1]+&quot; · بازاستفاده &quot;+p[3]+&quot; · خروجی &quot;+p[2]+&quot; توکن&quot;);if(liveOutput!=null&amp;&amp;phase.startsWith(&quot;هسته&quot;)&amp;&amp;p[2]&gt;0)liveOutput.setText(&quot;خروجی زندهٔ هسته (هنوز کامل نیست):\n&quot;+NativeEngine.partialText());progressHandler.postDelayed(this,1000);}};progressHandler.post(progressTick);}"
+        errorLine2="                                                                                                                                                                                                                                                                                                                                                                                                                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="/home/runner/work/AAIP2LITE/AAIP2LITE/app/src/main/java/dev/aaip2lite/MainActivity.java"
-            line="78"
-            column="382"/>
+            line="81"
+            column="404"/>
     </issue>
 
     <issue
@@ -105,7 +105,7 @@
         errorLine2="                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="/home/runner/work/AAIP2LITE/AAIP2LITE/app/src/main/java/dev/aaip2lite/MainActivity.java"
-            line="128"
+            line="132"
             column="1064"/>
     </issue>
 
@@ -123,7 +123,7 @@
         errorLine2="                                                                                                                                                                              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="/home/runner/work/AAIP2LITE/AAIP2LITE/app/src/main/java/dev/aaip2lite/MainActivity.java"
-            line="142"
+            line="146"
             column="175"/>
     </issue>
 

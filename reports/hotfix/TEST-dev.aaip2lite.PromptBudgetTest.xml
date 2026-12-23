@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="dev.aaip2lite.PromptBudgetTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-12-23T19:24:44" hostname="runnervmee2he" time="0.001">
+  <properties/>
+  <testcase name="plainMessagesDoNotFillBudget" classname="dev.aaip2lite.PromptBudgetTest" time="0.0"/>
+  <testcase name="neverSilentlyCutUserQuestion" classname="dev.aaip2lite.PromptBudgetTest" time="0.0"/>
+  <testcase name="optionalDataCannotGrowUnbounded" classname="dev.aaip2lite.PromptBudgetTest" time="0.001"/>
+  <testcase name="supplementaryUnicodePreserved" classname="dev.aaip2lite.PromptBudgetTest" time="0.0"/>
+  <testcase name="relevantSchemaIsSmall" classname="dev.aaip2lite.PromptBudgetTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>
