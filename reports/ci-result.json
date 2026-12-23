@@ -1,14 +1,14 @@
 {
-  "id": 51400262262,
-  "sha": "6d9d15e48a9676050e046b0ca38872139c2e291a",
+  "id": 51405437930,
+  "sha": "b78c6e2971d5eff798457643af9bb40ce415b476",
   "status": "completed",
-  "conclusion": "success",
-  "url": "https://github.com/alisport1384/AAIP2LITE/actions/runs/51400262262",
+  "conclusion": "failure",
+  "url": "https://github.com/alisport1384/AAIP2LITE/actions/runs/51405437930",
   "jobs": [
     {
       "name": "build",
       "status": "completed",
-      "conclusion": "success",
+      "conclusion": "failure",
       "steps": [
         {
           "name": "Set up job",
@@ -61,24 +61,34 @@
           "conclusion": "success"
         },
         {
+          "name": "Run actual app JNI CPU inference with pinned public reference model",
+          "status": "completed",
+          "conclusion": "failure"
+        },
+        {
           "name": "Compile APK, unit tests, live Java EdgeSearch and lint",
           "status": "completed",
-          "conclusion": "success"
+          "conclusion": "skipped"
+        },
+        {
+          "name": "Assert optimized native tensor kernels",
+          "status": "completed",
+          "conclusion": "skipped"
         },
         {
           "name": "Preserve standard APK",
           "status": "completed",
-          "conclusion": "success"
+          "conclusion": "skipped"
         },
         {
           "name": "Build safe side-by-side preview without uninstalling old app",
           "status": "completed",
-          "conclusion": "success"
+          "conclusion": "skipped"
         },
         {
           "name": "Record APK evidence",
           "status": "completed",
-          "conclusion": "success"
+          "conclusion": "skipped"
         },
         {
           "name": "Run actions/upload-artifact@v4",
@@ -88,7 +98,7 @@
         {
           "name": "Post Run actions/cache@v4",
           "status": "completed",
-          "conclusion": "success"
+          "conclusion": "skipped"
         },
         {
           "name": "Post Run gradle/actions/setup-gradle@v4",
@@ -98,7 +108,7 @@
         {
           "name": "Post Run actions/setup-python@v5",
           "status": "completed",
-          "conclusion": "success"
+          "conclusion": "skipped"
         },
         {
           "name": "Post Run actions/setup-java@v4",
