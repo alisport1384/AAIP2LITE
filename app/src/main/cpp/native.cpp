@@ -17,7 +17,7 @@ extern "C" JNIEXPORT void JNICALL Java_dev_aaip2lite_NativeEngine_stop(JNIEnv*,j
 extern "C" JNIEXPORT void JNICALL Java_dev_aaip2lite_NativeEngine_close(JNIEnv*,jclass){release();}
 extern "C" JNIEXPORT void JNICALL Java_dev_aaip2lite_NativeEngine_load(JNIEnv *e,jclass,jstring core,jstring adapter,jint context,jint threads){
  release();cancelled=false;llama_backend_init();
- auto mp=llama_model_default_params();mp.n_gpu_layers=0;mp.use_mmap=true;
+ auto mp=llama_model_default_params();mp.n_gpu_layers=0;mp.load_mode=LLAMA_LOAD_MODE_MMAP;
  model=llama_model_load_from_file(text(e,core).c_str(),mp);
  if(!model){fail(e,"GGUF core load failed");return;}
  auto cp=llama_context_default_params();cp.n_ctx=std::clamp((int)context,1024,8192);cp.n_batch=128;cp.n_ubatch=64;cp.n_threads=std::clamp((int)threads,1,4);cp.n_threads_batch=cp.n_threads;cp.abort_callback=aborting;

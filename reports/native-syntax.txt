@@ -1,7 +1,3 @@
-app/src/main/cpp/native.cpp: In function 'void Java_dev_aaip2lite_NativeEngine_load(JNIEnv*, jclass, jstring, jstring, jint, jint)':
-app/src/main/cpp/native.cpp:20:60: error: 'struct llama_model_params' has no member named 'use_mmap'
-   20 |  auto mp=llama_model_default_params();mp.n_gpu_layers=0;mp.use_mmap=true;
-      |                                                            ^~~~~~~~
 app/src/main/cpp/native.cpp: In function '_jbyteArray* Java_dev_aaip2lite_NativeEngine_generate(JNIEnv*, jclass, jbyteArray, jint, jboolean)':
 app/src/main/cpp/native.cpp:43:111: warning: 'llama_batch llama_batch_get_one(llama_token*, int32_t)' is deprecated: use llama_batch_ext_init and llama_batch_ext_add_token instead [-Wdeprecated-declarations]
    43 |  for(int i=0;i<count;i+=128){int size=std::min(128,count-i);if(cancelled||llama_decode(ctx,llama_batch_get_one(tokens.data()+i,size))!=0){fail(e,"Generation stopped or prompt decode failed");return nullptr;}}

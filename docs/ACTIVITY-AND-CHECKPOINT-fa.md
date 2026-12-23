@@ -50,3 +50,4 @@
 
 ## چک‌پوینت مرحله۳ — build واقعی
 workflow با تست Python، دریافت source بومی checksum-locked، ساخت دو ABI و lint و artifact اضافه شد. نتیجهٔ نهایی باید از اجرای workflow خوانده شود؛ ثبت push یا آغاز job نتیجهٔ نهایی نیست.
+- شکست واقعی syntax-check نخست JNI: فیلد قدیمی use_mmap در revision ثابت دیگر وجود نداشت. علت: تغییر API upstream؛ به load_mode=LLAMA_LOAD_MODE_MMAP اصلاح شد و syntax-check مجدد با header همان revision پاس شد (هشدار API deprecated باقی است). نتیجهٔ نخست به‌عنوان موفقیت گزارش نشد. pipeline تست از اینجا pipefail دارد تا tee خطای کامپایل را پنهان نکند.
