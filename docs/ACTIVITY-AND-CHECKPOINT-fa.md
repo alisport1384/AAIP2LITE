@@ -54,3 +54,10 @@ workflow با تست Python، دریافت source بومی checksum-locked، س�
 - CI واقعی run51391393061 شکست خورد، پیش از کامپایل اپ: action setup-android پیش‌فرض package حذف‌شدهٔ tools را درخواست کرد. لاگ reports/ci-sdk-failure.txt؛ تست‌های Python همان run پاس شدند. پژوهش action.yml رسمی نشان داد packages پیش‌فرض tools platform-tools است؛ به platform-tools محدود شد تا نصب SDKهای نسخه‌دار در مرحلهٔ بعد انجام شود. هنوز APK موفق نداریم.
 - مرحلهٔ بعد CI: Java و JNI برای هر دو ABI کامپایل شدند و assembleDebug واقعاً APK ساخت؛ ولی lint شکست خورد، پس gate نهایی پاس نبود. خطاها: سه setOrientation(1) به‌جای ثابت VERTICAL و includeSubdomains حذف‌شده در network_security_config. با پژوهش lint WrongConstant و خواندن XML artifact رسمی اصلاح شدند، نه با خاموش‌کردن lint. exclusions برای انتقال/backup Android12 نیز افزوده شد. هشدارهای upstream32bit و deprecated native باقی و تست عملکرد دستگاه لازم است.
 - آزمون مستقل Java برای محاسبهٔ اعشاری دقیق 0.1+0.2 و ورودی غیرمجاز پاس؛ reports/calculator-tests.txt. اسکن pattern توکن روی فایل‌های trackشده چیزی نیافت.
+
+## چک‌پوینت نهایی این مرحله — آلفای قابل ساخت، نه محصول کامل
+- CI run **51392611424** برای source commit **427f1f791354c6c116d43bb50c3387e00bd3f54d** تمام شد: **success**. تست bridge، compile Java/JNI هر دو ABI، assembleDebug و lintDebug همگی پاس شدند. هشدارهای غیرمسدودکننده موجودند؛ reports/lint-success.xml.
+- artifact واقعی دانلود و SHA256 آن با فایل شاهد داخل CI تطبیق داده شد؛ reports/apk-evidence.json. APK debug برای تحویل آزمایشی، نه release امضاشدهٔ انتشار عمومی است. هیچ مدل/توکن در بسته قرار نگرفت.
+- مسیر تحویل workspace: /home/user/AAIP2LITE-delivery/AAIP2LITE-0.1.0-alpha-debug.apk. این فایل بیرون Git است؛ artifact در همان run موجود است.
+- روی گوشی و با وزن واقعی تست نشده؛ کیفیت ابزارگزینی/نقاد و diffusion گواهی نشده است. FTS5/BM25 و قابلیت‌های باز در README هنوز باقی‌اند. این مرحله به معنی اتمام کل درخواست نیست.
+- قدم بعدی: دریافت مشخصات گوشی و وزن‌های انتخابی از کاربر، smoke-test نصب/بارگذاری/پاسخ/مجوزها، تکمیل retrieval فارسی FTS5/BM25 و حافظهٔ revisionدار؛ نه آموزش تازه یا دست‌زدن به پروژهٔ قدیمی.
