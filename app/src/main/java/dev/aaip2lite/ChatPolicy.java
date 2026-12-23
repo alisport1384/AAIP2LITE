@@ -16,5 +16,7 @@ public final class ChatPolicy {
  /** Automatic mode never pre-searches. The model can request web.search for non-greetings. */
  public static boolean initialSearch(String message,String mode){return "always".equals(mode)&&!greeting(message);}
  public static boolean allowWeb(String message,String mode){return !"off".equals(mode)&&!greeting(message);}
+ public static boolean conversational(String message){String q=message.trim().toLowerCase(Locale.ROOT);return greeting(q)||q.matches("(?s)(سلام[ ،!؟?]*)?(اسم[ت شما]*|نام[ت شما]*|تو کی|شما کی|خودت[ را]* معرفی).*?")||q.matches("(?s)(hi|hello)[ ,!]*(what.*name.*|who are you.*)");}
+ public static String conversationSystem(){return "You are AAIP2LITE, a helpful assistant. Answer briefly in the user's language. Your name is AAIP2LITE. Do not invent facts.";}
  public static String clip(String text,int max){return text.length()>max?text.substring(0,max)+" [truncated]":text;}
 }

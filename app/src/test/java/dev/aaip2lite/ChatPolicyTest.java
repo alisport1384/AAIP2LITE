@@ -2,6 +2,7 @@ package dev.aaip2lite;
 import org.junit.Test;
 import static org.junit.Assert.*;
 public class ChatPolicyTest {
+ @Test public void smallTalkHasShortPrompt(){for(String q:new String[]{"سلام اسمت چیه؟","اسمت چیه؟","نام شما چیست؟","سلام"})assertTrue(q,ChatPolicy.conversational(q));assertFalse(ChatPolicy.conversational("یک فایل بساز"));assertTrue(ChatPolicy.conversationSystem().length()<200);}
  @Test public void defaultsAndRootMigration(){assertEquals(ChatPolicy.DEFAULT_EDGE,ChatPolicy.endpoint(""));assertEquals(ChatPolicy.DEFAULT_EDGE,ChatPolicy.endpoint("https://edgesearch-test-23568913.qwen-rag.workers.dev/"));}
  @Test public void customEndpointAndQuery(){assertEquals("https://example.com/search?lang=fa",ChatPolicy.endpoint("https://example.com/search?q=old&lang=fa"));}
  @Test public void rejectInsecureOrCredentialed(){for(String s:new String[]{"http://example.com","https://user:password@example.com/","not a URL"}){try{ChatPolicy.endpoint(s);fail(s);}catch(IllegalArgumentException expected){}}}
