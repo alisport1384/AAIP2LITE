@@ -1,8 +1,8 @@
-Signer #1 certificate DN: C=US, O=Android, CN=Android Debug
-Signer #1 certificate SHA-256 digest: 1eb2f1e425417c659c509c5e2dec0e6f8dcc8fbdc84cfb40087a14c91035d31b
-Signer #1 certificate SHA-1 digest: 4ecfb7f0938223328bbd19687d10dc7b7e2b1c62
-Signer #1 certificate MD5 digest: 64b4f623f469213cc96974f5b5726976
-Signer #1 certificate DN: C=US, O=Android, CN=Android Debug
-Signer #1 certificate SHA-256 digest: 1eb2f1e425417c659c509c5e2dec0e6f8dcc8fbdc84cfb40087a14c91035d31b
-Signer #1 certificate SHA-1 digest: 4ecfb7f0938223328bbd19687d10dc7b7e2b1c62
-Signer #1 certificate MD5 digest: 64b4f623f469213cc96974f5b5726976
+Signer #1 certificate DN: CN=AAIP2LITE Development, O=AAIP2LITE
+Signer #1 certificate SHA-256 digest: 86a799d2a9389cf1fc259764753ee30366f560159834a726e71cc898bebac23d
+Signer #1 certificate SHA-1 digest: 1c7ccfcf9ebf86f4ecc6144ca2fc9eb7837c0894
+Signer #1 certificate MD5 digest: f771fe42fada36feddd6b6ff676276dd
+Signer #1 certificate DN: CN=AAIP2LITE Development, O=AAIP2LITE
+Signer #1 certificate SHA-256 digest: 86a799d2a9389cf1fc259764753ee30366f560159834a726e71cc898bebac23d
+Signer #1 certificate SHA-1 digest: 1c7ccfcf9ebf86f4ecc6144ca2fc9eb7837c0894
+Signer #1 certificate MD5 digest: f771fe42fada36feddd6b6ff676276dd

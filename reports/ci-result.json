@@ -1,9 +1,9 @@
 {
-  "id": 51407378219,
-  "sha": "c73dab9232919354495eba5da3ed50b88e6428ce",
+  "id": 51409701306,
+  "sha": "7d582f198577940120e4fff95c88f646a3ad34dd",
   "status": "completed",
   "conclusion": "success",
-  "url": "https://github.com/alisport1384/AAIP2LITE/actions/runs/51407378219",
+  "url": "https://github.com/alisport1384/AAIP2LITE/actions/runs/51409701306",
   "jobs": [
     {
       "name": "build",
@@ -51,7 +51,7 @@
           "conclusion": "success"
         },
         {
-          "name": "Run actions/cache@v4",
+          "name": "Prepare stable development signing from repository secrets",
           "status": "completed",
           "conclusion": "success"
         },
@@ -91,12 +91,17 @@
           "conclusion": "success"
         },
         {
-          "name": "Run actions/upload-artifact@v4",
+          "name": "Verify expected stable public signing certificate",
           "status": "completed",
           "conclusion": "success"
         },
         {
-          "name": "Post Run actions/cache@v4",
+          "name": "Remove temporary signing file",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/upload-artifact@v4",
           "status": "completed",
           "conclusion": "success"
         },
