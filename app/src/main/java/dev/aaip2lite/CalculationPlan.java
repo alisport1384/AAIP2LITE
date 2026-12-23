@@ -4,7 +4,7 @@ import java.util.regex.*;
 /** Conservative extraction: never scrape selected digits out of a word problem. */
 public final class CalculationPlan {
  public static final class Plan {public final boolean arithmetic;public final String expression;Plan(boolean a,String e){arithmetic=a;expression=e;}}
- public static String normalize(String raw){StringBuilder b=new StringBuilder();for(char c:raw.toCharArray()){if(c>='۰'&&c<='۹')c=(char)('0'+c-'۰');else if(c>='٠'&&c<='٩')c=(char)('0'+c-'٠');else if(c=='٫')c='.';else if(c=='×'||c=='✕')c='*';else if(c=='÷')c='/';else if(c=='−'||c=='–')c='-';else if(c=='ي')c='ی';else if(c=='ك')c='ک';else if(c=='\u200c')c=' ';b.append(c);}return b.toString().toLowerCase(Locale.ROOT).replaceAll("\\s+"," ").trim();}
+ public static String normalize(String raw){StringBuilder b=new StringBuilder();for(char c:raw.toCharArray()){if(c>='۰'&&c<='۹')c=(char)('0'+c-'۰');else if(c>='٠'&&c<='٩')c=(char)('0'+c-'٠');else if(c=='٫')c='.';else if(c=='٪')c='%';else if(c=='×'||c=='✕')c='*';else if(c=='÷')c='/';else if(c=='−'||c=='–')c='-';else if(c=='ي')c='ی';else if(c=='ك')c='ک';else if(c=='\u200c')c=' ';b.append(c);}return b.toString().toLowerCase(Locale.ROOT).replaceAll("\\s+"," ").trim();}
  public static Plan plan(String raw){
   String s=normalize(raw),original=s;
   // Only known request wrappers are removed, never arbitrary prose or punctuation.
@@ -22,6 +22,7 @@ public final class CalculationPlan {
   if(s.matches("[0-9.()+*/\\s-]+")&&s.matches("(?s).*[0-9].*"))return new Plan(true,s);
   boolean arithmetic=original.matches("(?s).*[0-9]\\s*[+*/^%=×÷-]\\s*[0-9(].*")||original.matches("(?s).*(محاسبه|حساب کن|جمع|تفریق|ضرب|تقسیم|درصد|ریاضی|معادله|انتگرال|مشتق|جذر|توان|به علاوه|منهای|calculate|compute|arithmetic|percent|square root|squared|cubed|power|solve|integral|derivative).*" );
   if(original.matches("(?s).*[0-9].*")&&original.matches("(?s).*(چند|چقدر|چقد|چه تعداد|how many|how much|plus|minus|times|divided by).*"))arithmetic=true;
+  if(original.matches("(?s).*[0-9](?:[eE][+-]?[0-9]|[,٬][0-9]|\\s*%).*")||original.matches("(?s).*\\b(sqrt|sin|cos|tan|log|exp)\\s*\\(.*"))arithmetic=true;
   return new Plan(arithmetic,null);
  }
  public static String answer(Plan p){if(p.expression==null)return "پاسخ عددی حدس نمی‌زنم. عبارت مبهم یا خارج از دامنهٔ موتور حساب است. فعلاً چهارعمل اصلی، اعشار و پرانتز پشتیبانی می‌شود؛ مثلاً (12.5+7)/3. برای درصد بنویس «۲۰ درصد ۲۵۰». توان، توابع، مسئلهٔ متنی و درصدِ مبهم خودکار محاسبه نمی‌شوند.";

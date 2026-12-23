@@ -1,0 +1,28 @@
+{
+  "scope": "Production Java Calculator and user request planner vs Python Fraction/Decimal independent oracle; not arbitrary LLM mathematics",
+  "seed": 140413,
+  "cases": 11659,
+  "arithmetic_cases": 11637,
+  "invalid_or_unsupported_cases": 22,
+  "exact_decimal_cases": 6950,
+  "explicit_approximate_decimal_cases": 4687,
+  "failures": [
+    {
+      "request": "1e3",
+      "actual": "NOT_MATH",
+      "failure": "NOT_MATH"
+    },
+    {
+      "request": "1,234",
+      "actual": "NOT_MATH",
+      "failure": "NOT_MATH"
+    },
+    {
+      "request": "sqrt(4)",
+      "actual": "NOT_MATH",
+      "failure": "NOT_MATH"
+    }
+  ],
+  "all_passed": false,
+  "guarantees_all_math": false
+}

@@ -1,7 +1,7 @@
 """Reproducible differential test: production Java vs independent Python Fraction oracle.
 No model, network, or third-party evaluator computes expected arithmetic results.
 """
-import random,subprocess,json,os,tempfile
+import random,subprocess,json,os,tempfile,sys
 from pathlib import Path
 from fractions import Fraction
 from decimal import Decimal,localcontext,ROUND_HALF_EVEN
@@ -28,7 +28,7 @@ def main():
  for s,f in fixed:
   fa=s.translate(str.maketrans('0123456789.*/','۰۱۲۳۴۵۶۷۸۹٫×÷'));ar=s.translate(str.maketrans('0123456789','٠١٢٣٤٥٦٧٨٩'))
   cases.extend([(fa,f),(ar,f)])
- invalid=['1/0','0/0','1/(2-2)','1..2','1..','2**3','2^3','2(3)','(1+2','2+3)','1e3','1,234','sqrt(4)','200+10%','علی ۵ سیب داشت و ۲ سیب داد چند سیب دارد؟','2026-12-04','2 to the power 5','calculate sin(1)','9'*101,'('*21+'1'+')'*21,'0.'+'0'*100+'1','1+'*101+'1']
+ invalid=['1/0','0/0','1/(2-2)','1..2','1..','2**3','2^3','2(3)','(1+2','2+3)','1e3','1,234','sqrt(4)','200+10%','علی ۵ سیب داشت و ۲ سیب داد چند سیب دارد؟','2026-12-04','2 to the power 5','calculate sin(1)','sin(1)','۲۰٪','20%','2026-12-04?','1,234.5','1e-3','9'*101,'('*21+'1'+')'*21,'0.'+'0'*100+'1','1+'*101+'1']
  for s in invalid:cases.append((s,None))
  with tempfile.TemporaryDirectory(prefix='aaip2lite-arithmetic-') as temp:
   source=ROOT/'app/src/main/java/dev/aaip2lite'
@@ -56,6 +56,13 @@ def main():
      assert Decimal(decimal)==expected,(decimal,expected)
     rounded_count+=1
   except (AssertionError,ValueError) as e:failures.append({'request':s,'actual':line,'failure':str(e)})
- report={'scope':'Production Java Calculator and user request planner vs Python Fraction/Decimal independent oracle; not arbitrary LLM mathematics','seed':140413,'cases':len(cases),'arithmetic_cases':len(cases)-len(invalid),'invalid_or_unsupported_cases':len(invalid),'exact_decimal_cases':exact_count,'explicit_approximate_decimal_cases':rounded_count,'failures':failures,'all_passed':not failures,'guarantees_all_math':False}
+ sys.path.insert(0,str(ROOT/'bridge'))
+ from agent import calculate
+ bridge_failures=[]
+ for expression,want in vectors:
+  try:assert calculate(expression)==want
+  except Exception as e:bridge_failures.append({'expression':expression,'failure':str(e)})
+ failures.extend(bridge_failures)
+ report={'scope':'Production Java Calculator and user request planner vs Python Fraction/Decimal independent oracle; not arbitrary LLM mathematics','seed':140413,'cases':len(cases),'independent_bridge_fraction_cases':len(vectors),'arithmetic_cases':len(cases)-len(invalid),'invalid_or_unsupported_cases':len(invalid),'exact_decimal_cases':exact_count,'explicit_approximate_decimal_cases':rounded_count,'failures':failures,'all_passed':not failures,'guarantees_all_math':False}
  (ROOT/'reports/arithmetic-differential.json').write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n');print(json.dumps(report,ensure_ascii=False,indent=2));assert not failures,'Arithmetic differential failures'
 if __name__=='__main__':main()
