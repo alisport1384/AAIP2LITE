@@ -1,0 +1,14 @@
+test_file_roundtrip_backup (test_bridge.BridgeTests.test_file_roundtrip_backup) ... ok
+test_http_auth_and_call (test_bridge.BridgeTests.test_http_auth_and_call) ... ok
+test_math (test_bridge.BridgeTests.test_math) ... ok
+test_no_diffusion_claim_when_unavailable (test_bridge.BridgeTests.test_no_diffusion_claim_when_unavailable) ... ok
+test_paths (test_bridge.BridgeTests.test_paths) ... ok
+test_shell_requires_approval (test_bridge.BridgeTests.test_shell_requires_approval) ... ok
+test_svg_no_injection (test_bridge.BridgeTests.test_svg_no_injection) ... ok
+test_symlink (test_bridge.BridgeTests.test_symlink) ... ok
+test_unknown (test_bridge.BridgeTests.test_unknown) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.524s
+
+OK

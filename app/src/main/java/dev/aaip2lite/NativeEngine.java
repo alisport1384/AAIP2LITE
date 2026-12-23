@@ -8,7 +8,11 @@ public final class NativeEngine {
  private static native byte[] partial();
  private static native byte[] statusNote();
  private static native byte[] details();
+ private static native int count(byte[] prompt);
+ public static int countTokens(String prompt){return count(prompt.getBytes(StandardCharsets.UTF_8));}
+ public static native void setThreads(int generation,int batch);
  public static native int[] progress();
+ public static native void resetSession();
  public static native void stop();
  public static native void close();
  private static String decode(byte[] bytes){return new String(bytes,StandardCharsets.UTF_8);}

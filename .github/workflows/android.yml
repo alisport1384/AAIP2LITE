@@ -59,17 +59,17 @@ jobs:
    - name: Preserve standard APK
      run: |
       mkdir -p packages reports/ci
-      cp app/build/outputs/apk/debug/app-debug.apk packages/AAIP2LITE-0.1.2-alpha-debug.apk
+      cp app/build/outputs/apk/debug/app-debug.apk packages/AAIP2LITE-0.1.3-alpha-debug.apk
       cp app/build/reports/lint-results-debug.* reports/ci/ || true
    - name: Build safe side-by-side preview without uninstalling old app
      run: |
       gradle --no-daemon -PsideBySide :app:assembleDebug :app:lintDebug
-      cp app/build/outputs/apk/debug/app-debug.apk packages/AAIP2LITE-0.1.2-preview2.apk
+      cp app/build/outputs/apk/debug/app-debug.apk packages/AAIP2LITE-0.1.3-preview2.apk
    - name: Record APK evidence
      run: |
       sha256sum packages/*.apk > reports/ci/apk-sha256.txt
-      "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --print-certs packages/AAIP2LITE-0.1.2-alpha-debug.apk > reports/ci/signing-certificate.txt
-      "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --print-certs packages/AAIP2LITE-0.1.2-preview2.apk >> reports/ci/signing-certificate.txt
+      "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --print-certs packages/AAIP2LITE-0.1.3-alpha-debug.apk > reports/ci/signing-certificate.txt
+      "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --print-certs packages/AAIP2LITE-0.1.3-preview2.apk >> reports/ci/signing-certificate.txt
    - name: Verify expected stable public signing certificate
      run: |
       python - <<'PYCODE'
@@ -90,6 +90,7 @@ jobs:
        packages/*.apk
        reports/ci/
        reports/native-reference-smoke.json
+       reports/native-latency-smoke.json
        reports/native-optimization.json
        app/build/reports/
        app/build/test-results/

@@ -18,7 +18,8 @@ def main():
  commands=json.loads((build/'compile_commands.json').read_text())
  assert any('ggml' in x['file'] and '-O3' in x['command'] for x in commands),'Tensor kernel optimization absent'
  classes=cache/'classes';classes.mkdir(exist_ok=True)
- subprocess.run(['javac','-encoding','UTF-8','-d',str(classes),str(ROOT/'app/src/main/java/dev/aaip2lite/NativeEngine.java'),str(ROOT/'app/src/main/java/dev/aaip2lite/ChatPolicy.java'),str(ROOT/'scripts/NativeSmoke.java')],check=True)
+ subprocess.run(['javac','-encoding','UTF-8','-d',str(classes),str(ROOT/'app/src/main/java/dev/aaip2lite/NativeEngine.java'),str(ROOT/'app/src/main/java/dev/aaip2lite/ChatPolicy.java'),str(ROOT/'app/src/main/java/dev/aaip2lite/RequestPlan.java'),str(ROOT/'app/src/main/java/dev/aaip2lite/PromptBudget.java'),str(ROOT/'scripts/NativeSmoke.java'),str(ROOT/'scripts/LatencySmoke.java')],check=True)
  lib=list(build.rglob('libaaip2lite.so'));assert len(lib)==1,lib
  subprocess.run(['java','-Dfile.encoding=UTF-8','-Djava.library.path='+str(lib[0].parent),'-cp',str(classes),'NativeSmoke',str(model),str(ROOT/'reports/native-reference-smoke.json')],check=True,timeout=300)
+ subprocess.run(['java','-Dfile.encoding=UTF-8','-Djava.library.path='+str(lib[0].parent),'-cp',str(classes),'LatencySmoke',str(model),str(ROOT/'reports/native-latency-smoke.json')],check=True,timeout=300)
 if __name__=='__main__':main()

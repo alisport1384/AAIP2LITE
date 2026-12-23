@@ -1,0 +1,27 @@
+-- llama.cpp version: 1.1.1-dev
+CMAKE_BUILD_TYPE=Release
+-- Warning: ccache not found - consider installing it for faster compilation or disable this warning with GGML_CCACHE=OFF
+-- CMAKE_SYSTEM_PROCESSOR: x86_64
+-- GGML_SYSTEM_ARCH: x86
+-- Including CPU backend
+-- x86 detected
+-- Adding CPU backend variant ggml-cpu: -msse4.2;-mf16c;-mfma;-mbmi2;-mavx;-mavx2 GGML_SSE42;GGML_F16C;GGML_FMA;GGML_BMI2;GGML_AVX;GGML_AVX2
+-- ggml version: 1.2.0
+-- ggml commit:  f1daa87
+-- Configuring done (0.1s)
+-- Generating done (0.0s)
+-- Build files have been written to: /home/user/.cache/aaip2lite-native/build
+[  6%] Built target vendor-hash
+[ 18%] Built target ggml-base
+[ 38%] Built target ggml-cpu
+[ 42%] Built target ggml
+[ 97%] Built target llama
+[ 98%] Building CXX object CMakeFiles/aaip2lite.dir/native.cpp.o
+[100%] Linking CXX shared library libaaip2lite.so
+[100%] Built target aaip2lite
+REFERENCE_OUTPUT سلام اسمت چیه؟ => سلام! نام من AAIP2LITE است.
+REFERENCE_OUTPUT What is 2+2? => 2 + 2 = 4.
+REFERENCE_OUTPUT Calculate 2 + 2. Reply with the digit only. => 2
+{"scope":"Linux CPU, exact app JNI and Java NativeEngine, public reference model; not user's phone or critic","model_details":"native_build=Release; CPU only; arch=qwen3; model=Qwen3-0.6B; template=GGUF; context=2048; threads=2/2; critic=not_loaded","tests":[{"question":"سلام اسمت چیه؟","output":"سلام! نام من AAIP2LITE است.","semantic_match":true,"prompt_tokens":65,"generated_tokens":12,"elapsed_ms":939,"note":""},{"question":"What is 2+2?","output":"2 + 2 = 4.","semantic_match":true,"prompt_tokens":64,"generated_tokens":8,"elapsed_ms":678,"note":""},{"question":"Calculate 2 + 2. Reply with the digit only.","output":"2","semantic_match":false,"prompt_tokens":70,"generated_tokens":1,"elapsed_ms":479,"note":""}],"forced_core_deadline_passed":true,"user_stop_preserves_generated_output":true,"post_stop_cache_invalidated_and_recovery_matches_clean":true,"quality_certified":false,"known_counterexample":"Constrained digit-only arithmetic previously returned 2; recorded as quality observation, not a no-output transport test"}
+CACHE_DIAGNOSTIC tokens=160 reused=128 COLD=AAIP2LITE نام دار دستیار AAIP2LITE است. WARM=AAIP2LITE نام دار دستیار AAIP2LITE است.
+{"scope":"Actual Java/JNI Linux CPU; no phone timing claim","metrics":[{"case":"unbounded_optional_context_baseline","prompt_tokens":1336,"cached_tokens":0,"new_prompt_tokens":1336,"prefill_ms":11277,"generation_ms":483,"elapsed_ms":11762},{"case":"bounded_cold","prompt_tokens":160,"cached_tokens":0,"new_prompt_tokens":160,"prefill_ms":1019,"generation_ms":802,"elapsed_ms":1820},{"case":"bounded_identical_warm","prompt_tokens":160,"cached_tokens":128,"new_prompt_tokens":32,"prefill_ms":244,"generation_ms":794,"elapsed_ms":1037}],"identical_prompt_output_preserved":true,"changed_suffix_output_preserved":true,"screenshot_clock_model_calls":0,"screenshot_clock_web_calls":0,"budget_enforced_with_actual_model_tokenizer":true,"quality_certified":false}
