@@ -91,7 +91,7 @@ extern "C" JNIEXPORT jbyteArray JNICALL Java_dev_aaip2lite_NativeEngine_generate
  if(!batch){fail(e,"Cannot allocate decode batch");return nullptr;}
  for(int i=0;i<count;i+=64){int size=std::min(64,count-i);if(aborting(nullptr)){fail(e,diagnostic("prompt",2));return nullptr;}ret=decode(batch.get(),tokens.data()+i,size,i);if(ret!=0){fail(e,diagnostic("prompt",ret));return nullptr;}prompt_done=i+size;}
  std::unique_ptr<llama_sampler,decltype(&llama_sampler_free)> sampler(llama_sampler_chain_init(llama_sampler_chain_default_params()),llama_sampler_free);
- llama_sampler_chain_add(sampler.get(),llama_sampler_init_top_k(20));llama_sampler_chain_add(sampler.get(),llama_sampler_init_top_p(.8f,1));llama_sampler_chain_add(sampler.get(),llama_sampler_init_temp(.4f));llama_sampler_chain_add(sampler.get(),llama_sampler_init_dist(42));
+ llama_sampler_chain_add(sampler.get(),llama_sampler_init_greedy());
  std::string output;bool ended=false;ret=0;
  for(int i=0;i<cap;i++){
   if(aborting(nullptr)){note(diagnostic("generation",2));break;}

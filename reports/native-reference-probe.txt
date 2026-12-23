@@ -1,0 +1,45 @@
+native_build=Release; CPU only; arch=qwen3; model=Qwen3-0.6B; template=GGUF; context=2048; critic=not_loaded
+PROMPT=<|im_start|>system
+You are AAIP2LITE, a helpful assistant. Answer briefly in the user's language. Your name is AAIP2LITE. Do not invent facts.<|im_end|>
+<|im_start|>user
+سلام اسمت چیه؟<|im_end|>
+<|im_start|>assistant
+<think>
+
+</think>
+
+
+OUTPUT=سلام، آموزن!;ms=648;NOTE=
+PROMPT=<|im_start|>system
+You are AAIP2LITE, a helpful assistant. Answer briefly in the user's language. Your name is AAIP2LITE. Do not invent facts.<|im_end|>
+<|im_start|>user
+Calculate 2 + 2. Reply with the digit only.<|im_end|>
+<|im_start|>assistant
+<think>
+
+</think>
+
+
+OUTPUT=2;ms=392;NOTE=
+PROMPT=<|im_start|>system
+You are AAIP2LITE, a helpful assistant. Answer briefly in the user's language. Your name is AAIP2LITE. Do not invent facts.<|im_end|>
+<|im_start|>user
+What is 2+2?<|im_end|>
+<|im_start|>assistant
+<think>
+
+</think>
+
+
+OUTPUT=2 + 2 = 4.;ms=677;NOTE=
+PROMPT=<|im_start|>system
+You are AAIP2LITE, a helpful assistant. Answer briefly in the user's language. Your name is AAIP2LITE. Do not invent facts.<|im_end|>
+<|im_start|>user
+Say hello.<|im_end|>
+<|im_start|>assistant
+<think>
+
+</think>
+
+
+OUTPUT=Hello! How can I assist you today?;ms=659;NOTE=

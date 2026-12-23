@@ -1,0 +1,55 @@
+g CXX object llama/src/CMakeFiles/llama.dir/Unity/unity_4_cxx.cxx.o
+2026-12-23T18:26:29.0848025Z [ 53%] Building CXX object llama/src/CMakeFiles/llama.dir/Unity/unity_3_cxx.cxx.o
+2026-12-23T18:26:29.1148136Z [ 54%] Building CXX object llama/src/CMakeFiles/llama.dir/Unity/unity_2_cxx.cxx.o
+2026-12-23T18:26:30.9397991Z [ 55%] Building CXX object llama/src/CMakeFiles/llama.dir/Unity/unity_1_cxx.cxx.o
+2026-12-23T18:26:32.3600711Z [ 56%] Building CXX object llama/src/CMakeFiles/llama.dir/Unity/unity_0_cxx.cxx.o
+2026-12-23T18:26:34.7520496Z [ 57%] Building CXX object llama/src/CMakeFiles/llama.dir/llama.cpp.o
+2026-12-23T18:26:35.5968060Z [ 59%] Building CXX object llama/src/CMakeFiles/llama.dir/llama-adapter.cpp.o
+2026-12-23T18:26:36.3428153Z [ 60%] Building CXX object llama/src/CMakeFiles/llama.dir/llama-arch.cpp.o
+2026-12-23T18:26:36.8598039Z [ 61%] Building CXX object llama/src/CMakeFiles/llama.dir/llama-batch.cpp.o
+2026-12-23T18:26:37.3528551Z [ 62%] Building CXX object llama/src/CMakeFiles/llama.dir/llama-chat.cpp.o
+2026-12-23T18:26:38.3268037Z [ 63%] Building CXX object llama/src/CMakeFiles/llama.dir/llama-context.cpp.o
+2026-12-23T18:26:39.5271051Z [ 65%] Building CXX object llama/src/CMakeFiles/llama.dir/llama-cparams.cpp.o
+2026-12-23T18:26:39.7065739Z [ 66%] Building CXX object llama/src/CMakeFiles/llama.dir/llama-grammar.cpp.o
+2026-12-23T18:26:40.2007957Z [ 67%] Building CXX object llama/src/CMakeFiles/llama.dir/llama-graph.cpp.o
+2026-12-23T18:26:41.2448059Z [ 68%] Building CXX object llama/src/CMakeFiles/llama.dir/llama-hparams.cpp.o
+2026-12-23T18:26:41.8587870Z [ 69%] Building CXX object llama/src/CMakeFiles/llama.dir/llama-impl.cpp.o
+2026-12-23T18:26:42.6958332Z [ 71%] Building CXX object llama/src/CMakeFiles/llama.dir/llama-io.cpp.o
+2026-12-23T18:26:43.0068713Z [ 72%] Building CXX object llama/src/CMakeFiles/llama.dir/llama-kv-cache.cpp.o
+2026-12-23T18:26:46.3028163Z [ 73%] Building CXX object llama/src/CMakeFiles/llama.dir/llama-kv-cache-iswa.cpp.o
+2026-12-23T18:26:48.1057889Z [ 74%] Building CXX object llama/src/CMakeFiles/llama.dir/llama-kv-cache-dsa.cpp.o
+2026-12-23T18:26:48.5638430Z [ 75%] Building CXX object llama/src/CMakeFiles/llama.dir/llama-kv-cache-dsa-iswa.cpp.o
+2026-12-23T18:26:49.9078044Z [ 77%] Building CXX object llama/src/CMakeFiles/llama.dir/llama-kv-cache-msa.cpp.o
+2026-12-23T18:26:50.2538140Z [ 78%] Building CXX object llama/src/CMakeFiles/llama.dir/llama-kv-cache-dsv4.cpp.o
+2026-12-23T18:26:51.1367629Z [ 79%] Building CXX object llama/src/CMakeFiles/llama.dir/llama-memory.cpp.o
+2026-12-23T18:26:52.2118276Z [ 80%] Building CXX object llama/src/CMakeFiles/llama.dir/llama-moe-cache.cpp.o
+2026-12-23T18:26:52.3879862Z [ 81%] Building CXX object llama/src/CMakeFiles/llama.dir/llama-memory-hybrid.cpp.o
+2026-12-23T18:26:54.7048097Z [ 83%] Building CXX object llama/src/CMakeFiles/llama.dir/llama-memory-hybrid-iswa.cpp.o
+2026-12-23T18:26:55.2217834Z [ 84%] Building CXX object llama/src/CMakeFiles/llama.dir/llama-memory-hybrid-idx.cpp.o
+2026-12-23T18:26:56.3278049Z [ 85%] Building CXX object llama/src/CMakeFiles/llama.dir/llama-memory-recurrent.cpp.o
+2026-12-23T18:26:57.2719424Z [ 86%] Building CXX object llama/src/CMakeFiles/llama.dir/llama-mmap.cpp.o
+2026-12-23T18:26:58.5997975Z [ 87%] Building CXX object llama/src/CMakeFiles/llama.dir/llama-model-loader.cpp.o
+2026-12-23T18:26:58.8718002Z [ 89%] Building CXX object llama/src/CMakeFiles/llama.dir/llama-model-saver.cpp.o
+2026-12-23T18:26:58.8757756Z [ 90%] Building CXX object llama/src/CMakeFiles/llama.dir/llama-model.cpp.o
+2026-12-23T18:26:59.2070103Z [ 91%] Building CXX object llama/src/CMakeFiles/llama.dir/llama-quant.cpp.o
+2026-12-23T18:27:01.0668139Z [ 92%] Building CXX object llama/src/CMakeFiles/llama.dir/llama-sampler.cpp.o
+2026-12-23T18:27:06.5237877Z [ 93%] Building CXX object llama/src/CMakeFiles/llama.dir/llama-vocab.cpp.o
+2026-12-23T18:27:11.2748267Z [ 95%] Building CXX object llama/src/CMakeFiles/llama.dir/unicode-data.cpp.o
+2026-12-23T18:27:13.6888191Z [ 96%] Building CXX object llama/src/CMakeFiles/llama.dir/unicode.cpp.o
+2026-12-23T18:27:22.8725849Z [ 97%] Linking CXX static library libllama.a
+2026-12-23T18:27:23.1118568Z [ 97%] Built target llama
+2026-12-23T18:27:23.1190886Z [ 98%] Building CXX object CMakeFiles/aaip2lite.dir/native.cpp.o
+2026-12-23T18:27:23.9550304Z [100%] Linking CXX shared library libaaip2lite.so
+2026-12-23T18:27:24.5908816Z [100%] Built target aaip2lite
+2026-12-23T18:27:26.5076895Z ##[error]Exception in thread "main" java.lang.AssertionError: Arithmetic smoke output not 4: 2
+2026-12-23T18:27:26.5078891Z 	at NativeSmoke.main(NativeSmoke.java:15)
+2026-12-23T18:27:26.5630258Z Traceback (most recent call last):
+2026-12-23T18:27:26.5631709Z   File "/home/runner/work/AAIP2LITE/AAIP2LITE/scripts/native_smoke.py", line 24, in <module>
+2026-12-23T18:27:26.5632365Z     if __name__=='__main__':main()
+2026-12-23T18:27:26.5632891Z                             ^^^^^^
+2026-12-23T18:27:26.5634148Z   File "/home/runner/work/AAIP2LITE/AAIP2LITE/scripts/native_smoke.py", line 23, in main
+2026-12-23T18:27:26.5635554Z     subprocess.run(['java','-Dfile.encoding=UTF-8','-Djava.library.path='+str(lib[0].parent),'-cp',str(classes),'NativeSmoke',str(model),str(ROOT/'reports/native-reference-smoke.json')],check=True,timeout=300)
+2026-12-23T18:27:26.5636997Z   File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/subprocess.py", line 571, in run
+2026-12-23T18:27:26.5642358Z     raise CalledProcessError(retcode, process.args,
+2026-12-23T18:27:26.5644378Z subprocess.CalledProcessError: Command '['java', '-Dfile.encoding=UTF-8', '-Djava.library.path=/home/runner/.cache/aaip2lite-native/build', '-cp', '/home/runner/.cache/aaip2lite-native/classes', 'NativeSmoke', '/home/runner/.cache/aaip2lite-native/Qwen3-0.6B-Q4_K_M.gguf', '/home/runner/work/AAIP2LITE/AAIP2LITE/reports/native-reference-smoke.json']' returned non-zero exit status 1.
+2026-12-23T18:27:26.5749191Z ##[error]Process completed with exit code 1.
