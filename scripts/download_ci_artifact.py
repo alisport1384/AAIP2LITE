@@ -19,8 +19,8 @@ def main():
   for name in z.namelist():
    if name.endswith('apk-sha256.txt'):checks=z.read(name).decode()
    if name.endswith('.apk'):apks[Path(name).name]=z.read(name)
-   if name.endswith('native-reference-smoke.json') or name.endswith('native-optimization.json') or name.endswith('native-latency-smoke.json'):(root/'reports'/Path(name).name).write_bytes(z.read(name))
-   if ('test-results/' in name and name.endswith('.xml')) or name.endswith('lint-results-debug.xml') or name.endswith('signing-certificate.txt'):
+   if name.endswith('native-reference-smoke.json') or name.endswith('native-optimization.json') or name.endswith('native-latency-smoke.json') or name.endswith('arithmetic-differential.json'):(root/'reports'/Path(name).name).write_bytes(z.read(name))
+   if (('test-results/' in name or 'androidTest-results/' in name) and name.endswith('.xml')) or name.endswith('lint-results-debug.xml') or name.endswith('signing-certificate.txt'):
     target=root/'reports/hotfix';target.mkdir(exist_ok=True);(target/Path(name).name).write_bytes(z.read(name))
   assert apks and checks
   hashes={Path(line.split()[-1]).name:line.split()[0] for line in checks.splitlines()}
@@ -30,5 +30,5 @@ def main():
    (dest/filename).write_bytes(apk)
    results.append({'filename':filename,'apk_bytes':len(apk),'sha256':digest})
   evidence={'run_id':run['id'],'url':run['url'],'source_commit':run['sha'],'conclusion':run['conclusion'],'artifacts':results,'checksum_verified_against_ci':True,'device_tested':False,'semantic_quality_certified':False}
-  (root/'reports/apk-hotfix-evidence.json').write_text(json.dumps(evidence,indent=2)+'\n');(dest/'SHA256SUMS-0.1.3.txt').write_text(''.join(x['sha256']+'  '+x['filename']+'\n' for x in results));print(json.dumps(evidence,indent=2))
+  (root/'reports/apk-hotfix-evidence.json').write_text(json.dumps(evidence,indent=2)+'\n');(dest/'SHA256SUMS-0.1.4.txt').write_text(''.join(x['sha256']+'  '+x['filename']+'\n' for x in results));print(json.dumps(evidence,indent=2))
 if __name__=='__main__':main()

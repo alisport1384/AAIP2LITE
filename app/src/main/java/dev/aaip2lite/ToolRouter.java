@@ -18,7 +18,7 @@ public final class ToolRouter {
  public Object call(String name,JSONObject a) throws Exception {
   if(name.equals("memory.search"))return memory.search(w.id,a.getString("query"));
   if(name.equals("memory.propose")){confirm("ثبت کارت پیشنهادی در حافظهٔ همین workspace؟\n"+a.optString("title"));return memory.add(w.id,a.getString("title"),a.getString("body"),a.optString("source"),a.optString("category","general"),"proposed");}
-  if(name.equals("math.calculate"))return new JSONObject().put("result",Calculator.calculate(a.getString("expression"))).put("precision","decimal128 division; bounded arithmetic");
+  if(name.equals("math.calculate")){Calculator.Result r=Calculator.evaluate(CalculationPlan.normalize(a.getString("expression")));return new JSONObject().put("expression",a.getString("expression")).put("result",r.display()).put("numerator",r.numerator).put("denominator",r.denominator).put("decimal",r.decimal).put("decimal_exact",r.decimalExact).put("precision","exact rational intermediate arithmetic; recurring decimal approximation: DECIMAL128");}
   if(name.equals("file.list")){JSONArray list=new JSONArray();walk(w.dir,"",list);return list;}
   if(name.equals("file.read"))return w.read(a.getString("path"));
   if(name.equals("file.write")){confirm("ویرایش فایل با نسخهٔ پشتیبان؟\n"+a.getString("path")+"\n"+a.getString("text").substring(0,Math.min(1000,a.getString("text").length())));w.write(a.getString("path"),a.getString("text"));return "written with backup";}

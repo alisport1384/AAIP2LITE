@@ -24,6 +24,11 @@ class BridgeTests(unittest.TestCase):
    with self.assertRaises(PermissionError):self.tools.call('w','bash.run',{'command':'echo no'})
  def test_math(self):
   self.assertEqual(calculate('2+3*4'),14)
+  from fractions import Fraction
+  self.assertEqual(calculate('0.1+0.2'),Fraction(3,10))
+  self.assertEqual(calculate('(1/3)*3'),1)
+  self.assertEqual(calculate('1/3'),Fraction(1,3))
+  self.assertEqual(calculate('8/4/2'),1)
   for expression in ['__import__("os").system("id")','9**999999','(1).__class__','[1]*999999']:
    with self.assertRaises((ValueError,SyntaxError)):calculate(expression)
  def test_svg_no_injection(self):

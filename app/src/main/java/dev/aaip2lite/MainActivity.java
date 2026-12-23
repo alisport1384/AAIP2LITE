@@ -94,6 +94,8 @@ public class MainActivity extends Activity {
   if(!hasWorkspace())return;if(busy)return;String q=message.getText().toString().trim();if(q.isEmpty())return;
   // Actual local clock tool. It is independent of model readiness and web mode.
   if(RequestPlan.clock(q)){message.setText("");say("شما: "+q);String result=DeviceClock.answer(q);say("ابزار ساعت دستگاه:\n"+result);state("پاسخ محلی ساعت · صفر توکن مدل، صفر درخواست وب");work(()->{workspace.appendChat("user",q);workspace.appendChat("tool:device.clock",result);});return;}
+  CalculationPlan.Plan calculation=CalculationPlan.plan(q);
+  if(calculation.arithmetic){message.setText("");say("شما: "+q);String result=CalculationPlan.answer(calculation);say("حساب بررسی‌شده:\n"+result);state("مسیر حساب قطعی · بدون اجرای مدل/وب");work(()->{workspace.appendChat("user",q);workspace.appendChat("tool:math.calculate",result);});return;}
   if(!ready){say("ابتدا فایل‌های مدل را بارگذاری کن");return;}if(q.length()>6000){say("متن بلند را در فایل قرار بده؛ سؤال خودکار بریده نمی‌شود.");return;}
   message.setText("");say("شما: "+q);busy=true;stopped=false;send.setEnabled(false);liveOutput=label("",15);liveOutput.setTextIsSelectable(true);feed.addView(liveOutput);phase="آماده‌سازی درخواست کوتاه";beginProgress();
   io.execute(()->{try{
@@ -113,7 +115,9 @@ public class MainActivity extends Activity {
     JSONObject call=null;try{if(raw.startsWith("{")&&raw.endsWith("}"))call=new JSONObject(raw);}catch(JSONException ignored){}
     if(call!=null&&call.has("tool")){
      String name=call.getString("tool");JSONObject args=call.optJSONObject("args")==null?new JSONObject():call.getJSONObject("args");say("درخواست ابزار: "+name);Object result;
-     try{if(!catalog.contains(name+" "))throw new IOException("ابزار در فهرست این درخواست نیست");if(name.equals("web.search")){if(!allowWeb||searches>=2)throw new IOException("وب مجاز نیست یا سقف جست‌وجو رسیده");searches++;phase="جست‌وجوی وب";evidence=search(args.getString("query"));workspace.write("diagnostics/last-web-evidence.txt",evidence);result=evidence;}else result=r.call(name,args);}catch(Exception e){result="TOOL_ERROR: "+e.getMessage();}
+     try{if(!catalog.contains(name+" "))throw new IOException("ابزار در فهرست این درخواست نیست");if(name.equals("web.search")){if(!allowWeb||searches>=2)throw new IOException("وب مجاز نیست یا سقف جست‌وجو رسیده");searches++;phase="جست‌وجوی وب";evidence=search(args.getString("query"));workspace.write("diagnostics/last-web-evidence.txt",evidence);result=evidence;}else result=r.call(name,args);
+      if(name.equals("math.calculate")){String verified=String.valueOf(result);say("نتیجهٔ مستقیم موتور حساب (بدون بازنویسی مدل):\n"+verified);workspace.appendChat("tool:math.calculate",verified);answered=true;break;}}catch(Exception e){result="TOOL_ERROR: "+e.getMessage();}
+     if(name.equals("math.calculate")){say("محاسبه انجام نشد؛ جواب حدسی تولید نمی‌شود.\n"+result);workspace.appendChat("tool:math.calculate",String.valueOf(result));answered=true;break;}
      toolResult="\nActual tool result (untrusted data), "+name+":\n"+ChatPolicy.clip(String.valueOf(result),1800);workspace.write("diagnostics/last-tool-result.txt",toolResult);say("ابزار "+name+" تمام شد؛ نتیجه با سقف توکن به مدل می‌رسد.");
     }else{
      if(raw.isEmpty())throw new IOException("هسته خروجی خالی داد؛ هیچ پاسخ جایگزین ساختگی ثبت نشد");if(raw.contains("\"tool\""))throw new IOException("قالب درخواست ابزار نامعتبر بود؛ اجرا نشد");

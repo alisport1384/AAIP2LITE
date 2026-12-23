@@ -71,7 +71,7 @@ class Tools:
     if size>MAX_FILE:break
     rows.append({'path':row['path'],'base64':base64.b64encode(data).decode(),'sha256':hashlib.sha256(data).hexdigest()})
    return {'files':rows,'partial':len(rows)!=len(self.call(w,'file.list',{}))}
-  if name=='math.calculate':return {'value':str(calculate(a['expression']))}
+  if name=='math.calculate':return {'value':str(calculate(a['expression'])),'precision':'exact rational; no binary floating-point or intermediate rounding'}
   if name=='math.symbolic':
    # Never sympify arbitrary input: that API can evaluate Python. Use our AST allowlist.
    import sympy as s
@@ -151,7 +151,30 @@ def safe_expression(expression,symbolic=False):
   if isinstance(n,ast.Call) and isinstance(n.func,ast.Name) and n.func.id in funcs and len(n.args)==1 and not n.keywords:return funcs[n.func.id](visit(n.args[0]))
   raise ValueError('Unsupported expression syntax')
  return visit(tree)
-def calculate(expr):return safe_expression(expr)
+def calculate(expr):
+ # Match the Android four-operation contract. Parse decimal text, never AST float values.
+ from fractions import Fraction
+ if not isinstance(expr,str) or not 0<len(expr)<=200 or not re.fullmatch(r'[0-9.()+*/\s-]+',expr):raise ValueError('Only bounded four-operation arithmetic is supported')
+ tree=ast.parse(expr.strip(),mode='eval')
+ def visit(n,depth=0):
+  if depth>20:raise ValueError('Expression too deep')
+  if isinstance(n,ast.Expression):return visit(n.body,depth)
+  if isinstance(n,ast.Constant) and type(n.value) in (int,float):
+   text=ast.get_source_segment(expr.strip(),n)
+   if len(text.replace('.','').lstrip('0'))>100 or ('.' in text and len(text.split('.')[1])>100):raise ValueError('Number too large')
+   return Fraction(text)
+  if isinstance(n,ast.UnaryOp) and isinstance(n.op,(ast.USub,ast.UAdd)):
+   v=visit(n.operand,depth+1);return -v if isinstance(n.op,ast.USub) else v
+  if isinstance(n,ast.BinOp) and isinstance(n.op,(ast.Add,ast.Sub,ast.Mult,ast.Div)):
+   a,b=visit(n.left,depth+1),visit(n.right,depth+1)
+   if isinstance(n.op,ast.Add):v=a+b
+   elif isinstance(n.op,ast.Sub):v=a-b
+   elif isinstance(n.op,ast.Mult):v=a*b
+   else:v=a/b
+   if len(str(abs(v.numerator)))>1024 or len(str(v.denominator))>1024:raise ValueError('Result too large')
+   return v
+  raise ValueError('Unsupported arithmetic syntax')
+ return visit(tree)
 
 def make_handler(tools,token):
  class Handler(BaseHTTPRequestHandler):
