@@ -51,3 +51,4 @@
 ## چک‌پوینت مرحله۳ — build واقعی
 workflow با تست Python، دریافت source بومی checksum-locked، ساخت دو ABI و lint و artifact اضافه شد. نتیجهٔ نهایی باید از اجرای workflow خوانده شود؛ ثبت push یا آغاز job نتیجهٔ نهایی نیست.
 - شکست واقعی syntax-check نخست JNI: فیلد قدیمی use_mmap در revision ثابت دیگر وجود نداشت. علت: تغییر API upstream؛ به load_mode=LLAMA_LOAD_MODE_MMAP اصلاح شد و syntax-check مجدد با header همان revision پاس شد (هشدار API deprecated باقی است). نتیجهٔ نخست به‌عنوان موفقیت گزارش نشد. pipeline تست از اینجا pipefail دارد تا tee خطای کامپایل را پنهان نکند.
+- CI واقعی run51391393061 شکست خورد، پیش از کامپایل اپ: action setup-android پیش‌فرض package حذف‌شدهٔ tools را درخواست کرد. لاگ reports/ci-sdk-failure.txt؛ تست‌های Python همان run پاس شدند. پژوهش action.yml رسمی نشان داد packages پیش‌فرض tools platform-tools است؛ به platform-tools محدود شد تا نصب SDKهای نسخه‌دار در مرحلهٔ بعد انجام شود. هنوز APK موفق نداریم.

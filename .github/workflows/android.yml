@@ -21,6 +21,9 @@ jobs:
    - name: Bridge regression tests
      run: python -m unittest discover -s tests -v
    - uses: android-actions/setup-android@v3
+     with:
+      packages: platform-tools
+      log-accepted-android-sdk-licenses: false
    - name: SDK dependencies
      run: sdkmanager 'platforms;android-35' 'build-tools;35.0.0' 'ndk;27.0.12077973' 'cmake;3.22.1'
    - uses: gradle/actions/setup-gradle@v4
