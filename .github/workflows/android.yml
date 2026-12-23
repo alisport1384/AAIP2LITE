@@ -9,6 +9,8 @@ jobs:
  build:
   runs-on: ubuntu-latest
   timeout-minutes: 55
+  env:
+   AAIP2LITE_SIGNING_PASSWORD: ${{ secrets.AAIP2LITE_SIGNING_PASSWORD }}
   steps:
    - uses: actions/checkout@v4
    - uses: actions/setup-java@v4
@@ -29,10 +31,19 @@ jobs:
    - uses: gradle/actions/setup-gradle@v4
      with:
       gradle-version: '8.9'
-   - uses: actions/cache@v4
-     with:
-      path: ~/.android/debug.keystore
-      key: aaip2lite-development-debug-key-v1
+   - name: Prepare stable development signing from repository secrets
+     env:
+      SIGNING_B64: ${{ secrets.AAIP2LITE_SIGNING_KEY_B64 }}
+     run: |
+      python - <<'PYCODE'
+      import os,base64
+      from pathlib import Path
+      raw=os.environ.get('SIGNING_B64','')
+      assert raw, 'Stable signing secret is required; no random-key fallback'
+      path=Path(os.environ['RUNNER_TEMP'])/'aaip2lite-development.p12'
+      path.write_bytes(base64.b64decode(raw));path.chmod(0o600)
+      with open(os.environ['GITHUB_ENV'],'a') as out:out.write('AAIP2LITE_SIGNING_FILE='+str(path)+'\n')
+      PYCODE
    - name: Fetch and verify pinned native engine
      run: python scripts/bootstrap_native.py
    - name: Run actual app JNI CPU inference with pinned public reference model
@@ -53,12 +64,24 @@ jobs:
    - name: Build safe side-by-side preview without uninstalling old app
      run: |
       gradle --no-daemon -PsideBySide :app:assembleDebug :app:lintDebug
-      cp app/build/outputs/apk/debug/app-debug.apk packages/AAIP2LITE-0.1.2-preview.apk
+      cp app/build/outputs/apk/debug/app-debug.apk packages/AAIP2LITE-0.1.2-preview2.apk
    - name: Record APK evidence
      run: |
       sha256sum packages/*.apk > reports/ci/apk-sha256.txt
       "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --print-certs packages/AAIP2LITE-0.1.2-alpha-debug.apk > reports/ci/signing-certificate.txt
-      "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --print-certs packages/AAIP2LITE-0.1.2-preview.apk >> reports/ci/signing-certificate.txt
+      "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --print-certs packages/AAIP2LITE-0.1.2-preview2.apk >> reports/ci/signing-certificate.txt
+   - name: Verify expected stable public signing certificate
+     run: |
+      python - <<'PYCODE'
+      import json,re
+      from pathlib import Path
+      expected=json.loads(Path('reports/signing-identity.json').read_text())['certificate_sha256']
+      actual=re.findall(r'SHA-256 digest: ([0-9a-f]+)',Path('reports/ci/signing-certificate.txt').read_text())
+      assert len(actual)==2 and all(x==expected for x in actual),'APK signing identity mismatch'
+      PYCODE
+   - name: Remove temporary signing file
+     if: always()
+     run: rm -f "$RUNNER_TEMP/aaip2lite-development.p12"
    - uses: actions/upload-artifact@v4
      if: always()
      with:

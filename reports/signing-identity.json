@@ -1,0 +1,7 @@
+{
+  "certificate_sha256": "86a799d2a9389cf1fc259764753ee30366f560159834a726e71cc898bebac23d",
+  "storage": "GitHub Actions repository secrets; no private key in Git/APK",
+  "alias": "aaip2lite",
+  "purpose": "Stable development signing for new Preview2 identity; cannot update lost-key Preview1",
+  "private_key_logged": false
+}

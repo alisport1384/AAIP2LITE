@@ -1,18 +1,18 @@
 {
-  "run_id": 51400262262,
-  "url": "https://github.com/alisport1384/AAIP2LITE/actions/runs/51400262262",
-  "source_commit": "6d9d15e48a9676050e046b0ca38872139c2e291a",
+  "run_id": 51407378219,
+  "url": "https://github.com/alisport1384/AAIP2LITE/actions/runs/51407378219",
+  "source_commit": "c73dab9232919354495eba5da3ed50b88e6428ce",
   "conclusion": "success",
   "artifacts": [
     {
-      "filename": "AAIP2LITE-0.1.1-alpha-debug.apk",
-      "apk_bytes": 25104437,
-      "sha256": "b7eefc0e7480a5ede1596b902f5cbcef1ed2e322ebf86fda30e388f1e5395e8f"
+      "filename": "AAIP2LITE-0.1.2-alpha-debug.apk",
+      "apk_bytes": 12220549,
+      "sha256": "aa1efb24320435100c120ae2b68a2435fcbd8e483593f352da3db86e7cfdc467"
     },
     {
-      "filename": "AAIP2LITE-0.1.1-preview.apk",
-      "apk_bytes": 25104461,
-      "sha256": "063fe974c3d42349b1f253c9db0b2317a3b61d57e832324b7a3ebe943f80ed56"
+      "filename": "AAIP2LITE-0.1.2-preview.apk",
+      "apk_bytes": 12220565,
+      "sha256": "21a74cbf2a2aa644cad65f7e8113d9aad6ec3af520772830caeb523962473b7f"
     }
   ],
   "checksum_verified_against_ci": true,

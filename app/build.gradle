@@ -4,8 +4,8 @@ android {
  compileSdk 35
  ndkVersion '27.0.12077973'
  defaultConfig {
-  applicationId project.hasProperty('sideBySide') ? 'dev.aaip2lite.preview' : 'dev.aaip2lite'
-  resValue 'string', 'app_name', project.hasProperty('sideBySide') ? 'AAIP2LITE Preview' : 'AAIP2LITE'
+  applicationId project.hasProperty('sideBySide') ? 'dev.aaip2lite.preview2' : 'dev.aaip2lite'
+  resValue 'string', 'app_name', project.hasProperty('sideBySide') ? 'AAIP2LITE Preview 2' : 'AAIP2LITE'
   minSdk 26
   targetSdk 35
   versionCode 3
@@ -15,7 +15,23 @@ android {
  }
  externalNativeBuild { cmake { path 'src/main/cpp/CMakeLists.txt'; version '3.22.1' } }
  compileOptions { sourceCompatibility JavaVersion.VERSION_11; targetCompatibility JavaVersion.VERSION_11 }
- buildTypes { debug { debuggable true }; release { minifyEnabled false } }
+ signingConfigs {
+  if (System.getenv('AAIP2LITE_SIGNING_FILE')) {
+   managedDevelopment {
+    storeFile file(System.getenv('AAIP2LITE_SIGNING_FILE'))
+    storePassword System.getenv('AAIP2LITE_SIGNING_PASSWORD')
+    keyAlias 'aaip2lite'
+    keyPassword System.getenv('AAIP2LITE_SIGNING_PASSWORD')
+   }
+  }
+ }
+ buildTypes {
+  debug {
+   debuggable true
+   if (System.getenv('AAIP2LITE_SIGNING_FILE')) signingConfig signingConfigs.managedDevelopment
+  }
+  release { minifyEnabled false }
+ }
  lint { abortOnError true }
 }
 
