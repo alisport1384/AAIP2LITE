@@ -15,14 +15,19 @@ def main():
   except urllib.error.HTTPError as e:
    if e.code!=302:raise
    response=urllib.request.urlopen(e.headers['Location'],timeout=90)
-  z=zipfile.ZipFile(io.BytesIO(response.read()));checks=None;apk=None
+  z=zipfile.ZipFile(io.BytesIO(response.read()));checks=None;apks={}
   for name in z.namelist():
    if name.endswith('apk-sha256.txt'):checks=z.read(name).decode()
-   if name.endswith('.apk'):apk=z.read(name)
-   if ('test-results/' in name and name.endswith('.xml')) or name.endswith('lint-results-debug.xml'):
+   if name.endswith('.apk'):apks[Path(name).name]=z.read(name)
+   if ('test-results/' in name and name.endswith('.xml')) or name.endswith('lint-results-debug.xml') or name.endswith('signing-certificate.txt'):
     target=root/'reports/hotfix';target.mkdir(exist_ok=True);(target/Path(name).name).write_bytes(z.read(name))
-  assert apk and checks;digest=hashlib.sha256(apk).hexdigest();assert digest==checks.split()[0]
-  filename='AAIP2LITE-0.1.1-alpha-debug.apk';(dest/filename).write_bytes(apk)
-  evidence={'run_id':run['id'],'url':run['url'],'source_commit':run['sha'],'conclusion':run['conclusion'],'apk_bytes':len(apk),'sha256':digest,'checksum_verified_against_ci':True,'device_tested':False,'semantic_quality_certified':False}
-  (root/'reports/apk-hotfix-evidence.json').write_text(json.dumps(evidence,indent=2)+'\n');(dest/'SHA256SUMS-0.1.1.txt').write_text(digest+'  '+filename+'\n');print(json.dumps(evidence,indent=2))
+  assert apks and checks
+  hashes={Path(line.split()[-1]).name:line.split()[0] for line in checks.splitlines()}
+  results=[]
+  for filename,apk in apks.items():
+   digest=hashlib.sha256(apk).hexdigest();assert digest==hashes[filename]
+   (dest/filename).write_bytes(apk)
+   results.append({'filename':filename,'apk_bytes':len(apk),'sha256':digest})
+  evidence={'run_id':run['id'],'url':run['url'],'source_commit':run['sha'],'conclusion':run['conclusion'],'artifacts':results,'checksum_verified_against_ci':True,'device_tested':False,'semantic_quality_certified':False}
+  (root/'reports/apk-hotfix-evidence.json').write_text(json.dumps(evidence,indent=2)+'\n');(dest/'SHA256SUMS-0.1.1.txt').write_text(''.join(x['sha256']+'  '+x['filename']+'\n' for x in results));print(json.dumps(evidence,indent=2))
 if __name__=='__main__':main()

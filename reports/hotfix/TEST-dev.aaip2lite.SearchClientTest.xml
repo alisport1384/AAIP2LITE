@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="dev.aaip2lite.SearchClientTest" tests="4" skipped="0" failures="0" errors="0" timestamp="2026-12-23T17:52:51" hostname="runnervmee2he" time="1.39">
+<testsuite name="dev.aaip2lite.SearchClientTest" tests="4" skipped="0" failures="0" errors="0" timestamp="2026-12-23T17:57:29" hostname="ip-10-0-139-18" time="1.517">
   <properties/>
-  <testcase name="liveEdgeThroughActualJavaClient" classname="dev.aaip2lite.SearchClientTest" time="1.389"/>
-  <testcase name="realSchemaAndPartialFailures" classname="dev.aaip2lite.SearchClientTest" time="0.001"/>
+  <testcase name="liveEdgeThroughActualJavaClient" classname="dev.aaip2lite.SearchClientTest" time="1.517"/>
+  <testcase name="realSchemaAndPartialFailures" classname="dev.aaip2lite.SearchClientTest" time="0.0"/>
   <testcase name="unsafeResultUrlsIgnored" classname="dev.aaip2lite.SearchClientTest" time="0.0"/>
   <testcase name="missingResultsRejected" classname="dev.aaip2lite.SearchClientTest" time="0.0"/>
   <system-out><![CDATA[LIVE_EDGESearch_JAVA_CLIENT_PASS

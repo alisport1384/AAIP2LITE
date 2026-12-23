@@ -15,7 +15,7 @@
         errorLine2="  ~~~~~~~~~~~~">
         <location
             file="/home/runner/work/AAIP2LITE/AAIP2LITE/app/build.gradle"
-            line="9"
+            line="10"
             column="3"/>
     </issue>
 
@@ -29,12 +29,12 @@
         explanation="Before Android 12, the attributes `android:allowBackup` and `android:fullBackupContent` were used to configure all forms of backup, including cloud backups, device-to-device transfers and adb backup.&#xA;&#xA;In Android 12 and higher, these attributes have been deprecated and will only apply to cloud backups. You should instead use the attribute `android:dataExtractionRules`, specifying an `@xml` resource that configures which files to back up, for cloud backups and for device-to-device transfers, separately. If your `minSdkVersion` supports older versions, you&apos;ll still want to specify an `android:fullBackupContent` resource if the default behavior is not right for your app."
         url="https://developer.android.com/about/versions/12/backup-restore#xml-changes"
         urls="https://developer.android.com/about/versions/12/backup-restore#xml-changes,https://goo.gle/DataExtractionRules"
-        errorLine1=" &lt;application android:theme=&quot;@style/AppTheme&quot; android:label=&quot;AAIP2LITE&quot; android:allowBackup=&quot;false&quot; android:dataExtractionRules=&quot;@xml/data_extraction_rules&quot; android:supportsRtl=&quot;true&quot; android:networkSecurityConfig=&quot;@xml/network_security_config&quot;>"
-        errorLine2="                                                                                                                                 ~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        errorLine1=" &lt;application android:theme=&quot;@style/AppTheme&quot; android:label=&quot;@string/app_name&quot; android:allowBackup=&quot;false&quot; android:dataExtractionRules=&quot;@xml/data_extraction_rules&quot; android:supportsRtl=&quot;true&quot; android:networkSecurityConfig=&quot;@xml/network_security_config&quot;>"
+        errorLine2="                                                                                                                                        ~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="/home/runner/work/AAIP2LITE/AAIP2LITE/app/src/main/AndroidManifest.xml"
             line="5"
-            column="130"/>
+            column="137"/>
     </issue>
 
     <issue
@@ -47,7 +47,7 @@
         explanation="You should set an icon for the application as whole because there is no default. This attribute must be set as a reference to a drawable resource containing the image (for example `@drawable/icon`)."
         url="https://developer.android.com/studio/publish/preparing#publishing-configure"
         urls="https://developer.android.com/studio/publish/preparing#publishing-configure"
-        errorLine1=" &lt;application android:theme=&quot;@style/AppTheme&quot; android:label=&quot;AAIP2LITE&quot; android:allowBackup=&quot;false&quot; android:dataExtractionRules=&quot;@xml/data_extraction_rules&quot; android:supportsRtl=&quot;true&quot; android:networkSecurityConfig=&quot;@xml/network_security_config&quot;>"
+        errorLine1=" &lt;application android:theme=&quot;@style/AppTheme&quot; android:label=&quot;@string/app_name&quot; android:allowBackup=&quot;false&quot; android:dataExtractionRules=&quot;@xml/data_extraction_rules&quot; android:supportsRtl=&quot;true&quot; android:networkSecurityConfig=&quot;@xml/network_security_config&quot;>"
         errorLine2="  ~~~~~~~~~~~">
         <location
             file="/home/runner/work/AAIP2LITE/AAIP2LITE/app/src/main/AndroidManifest.xml"
