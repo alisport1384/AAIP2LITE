@@ -1,0 +1,14 @@
+.gradle/
+.cache/
+.local/
+local.properties
+**/build/
+**/.cxx/
+*.jks
+*.keystore
+.env*
+__pycache__/
+*.pyc
+secrets*
+
+third_party/

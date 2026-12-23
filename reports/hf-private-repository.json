@@ -1,0 +1,8 @@
+{
+  "repo_id": "AliErfun/AAIP2LITE",
+  "repo_type": "dataset",
+  "private_verified": true,
+  "created_this_request": true,
+  "purpose": "AAIP2LITE application/model-owned knowledge only; not a hosted inference Space",
+  "anonymous_http_status": 401
+}

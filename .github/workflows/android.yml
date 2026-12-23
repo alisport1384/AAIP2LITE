@@ -1,0 +1,45 @@
+name: Android CPU build and evidence
+on:
+ push:
+  branches: [main]
+ workflow_dispatch:
+permissions:
+ contents: read
+jobs:
+ build:
+  runs-on: ubuntu-latest
+  timeout-minutes: 55
+  steps:
+   - uses: actions/checkout@v4
+   - uses: actions/setup-java@v4
+     with:
+      distribution: temurin
+      java-version: '17'
+   - uses: actions/setup-python@v5
+     with:
+      python-version: '3.12'
+   - name: Bridge regression tests
+     run: python -m unittest discover -s tests -v
+   - uses: android-actions/setup-android@v3
+   - name: SDK dependencies
+     run: sdkmanager 'platforms;android-35' 'build-tools;35.0.0' 'ndk;27.0.12077973' 'cmake;3.22.1'
+   - uses: gradle/actions/setup-gradle@v4
+     with:
+      gradle-version: '8.9'
+   - name: Fetch and verify pinned native engine
+     run: python scripts/bootstrap_native.py
+   - name: Compile APK and lint
+     run: gradle --no-daemon :app:assembleDebug :app:lintDebug
+   - name: Record APK evidence
+     run: |
+      mkdir -p reports/ci
+      sha256sum app/build/outputs/apk/debug/*.apk > reports/ci/apk-sha256.txt
+      cp app/build/reports/lint-results-debug.* reports/ci/ || true
+   - uses: actions/upload-artifact@v4
+     if: always()
+     with:
+      name: AAIP2LITE-debug-and-evidence
+      path: |
+       app/build/outputs/apk/debug/*.apk
+       reports/ci/
+       app/build/reports/

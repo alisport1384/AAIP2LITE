@@ -1,0 +1,10 @@
+{
+  "repository": "AliErfun/AAIP2LITE",
+  "initialized": true,
+  "commitOid": "403c15c3c5acd142eca0e3465cbbdb079f81c47b",
+  "files": [
+    "README.md",
+    "schemas/card.schema.json"
+  ],
+  "user_cards_uploaded": 0
+}
