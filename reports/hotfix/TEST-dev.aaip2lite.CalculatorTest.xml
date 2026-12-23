@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="dev.aaip2lite.CalculatorTest" tests="7" skipped="0" failures="0" errors="0" timestamp="2026-12-23T20:08:49" hostname="runnervmee2he" time="0.005">
+  <properties/>
+  <testcase name="denominatorPositiveAndFractionReduced" classname="dev.aaip2lite.CalculatorTest" time="0.0"/>
+  <testcase name="recurringHasExactFractionAndMarkedApproximation" classname="dev.aaip2lite.CalculatorTest" time="0.001"/>
+  <testcase name="precedenceAndAssociativity" classname="dev.aaip2lite.CalculatorTest" time="0.001"/>
+  <testcase name="noBinaryFloatingPointOrIntermediateRounding" classname="dev.aaip2lite.CalculatorTest" time="0.001"/>
+  <testcase name="resourceLimitsRejectWithoutOverflow" classname="dev.aaip2lite.CalculatorTest" time="0.0"/>
+  <testcase name="invalidNeverSilentlyRepaired" classname="dev.aaip2lite.CalculatorTest" time="0.001"/>
+  <testcase name="terminatingFractionIsExact" classname="dev.aaip2lite.CalculatorTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

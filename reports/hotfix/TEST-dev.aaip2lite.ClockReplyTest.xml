@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="dev.aaip2lite.ClockReplyTest" tests="6" skipped="0" failures="0" errors="0" timestamp="2026-12-23T19:24:44" hostname="runnervmee2he" time="0.104">
+<testsuite name="dev.aaip2lite.ClockReplyTest" tests="6" skipped="0" failures="0" errors="0" timestamp="2026-12-23T20:08:49" hostname="runnervmee2he" time="0.116">
   <properties/>
-  <testcase name="persianNewYearAndGregorianActualClock" classname="dev.aaip2lite.ClockReplyTest" time="0.097"/>
-  <testcase name="screenshotRoutesToLocalClock" classname="dev.aaip2lite.ClockReplyTest" time="0.002"/>
-  <testcase name="tomorrowUsesCalendarDateNotFixed86400" classname="dev.aaip2lite.ClockReplyTest" time="0.003"/>
+  <testcase name="persianNewYearAndGregorianActualClock" classname="dev.aaip2lite.ClockReplyTest" time="0.109"/>
+  <testcase name="screenshotRoutesToLocalClock" classname="dev.aaip2lite.ClockReplyTest" time="0.001"/>
+  <testcase name="tomorrowUsesCalendarDateNotFixed86400" classname="dev.aaip2lite.ClockReplyTest" time="0.004"/>
   <testcase name="otherTasksAreNotHijacked" classname="dev.aaip2lite.ClockReplyTest" time="0.0"/>
   <testcase name="timezoneBoundaryNotServerDate" classname="dev.aaip2lite.ClockReplyTest" time="0.001"/>
-  <testcase name="clockReportsSourceAndActualLocalTime" classname="dev.aaip2lite.ClockReplyTest" time="0.001"/>
+  <testcase name="clockReportsSourceAndActualLocalTime" classname="dev.aaip2lite.ClockReplyTest" time="0.0"/>
   <system-out><![CDATA[]]></system-out>
   <system-err><![CDATA[]]></system-err>
 </testsuite>

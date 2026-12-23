@@ -1,0 +1,14 @@
+{
+  "versionCode": 5,
+  "versionName": "0.1.4-alpha",
+  "compileSdkVersion": 35,
+  "compileSdkVersionCodename": "15",
+  "package": "dev.aaip2lite.preview2",
+  "platformBuildVersionCode": 35,
+  "platformBuildVersionName": 15,
+  "certificate_sha256": "86a799d2a9389cf1fc259764753ee30366f560159834a726e71cc898bebac23d",
+  "certificate_extracted_from_downloaded_apk": true,
+  "signature_verification": "CI apksigner verify passed; independent local certificate identity comparison",
+  "emulator_tested": true,
+  "phone_tested": false
+}

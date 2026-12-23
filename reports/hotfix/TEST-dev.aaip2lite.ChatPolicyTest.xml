@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="dev.aaip2lite.ChatPolicyTest" tests="7" skipped="0" failures="0" errors="0" timestamp="2026-12-23T19:24:44" hostname="runnervmee2he" time="0.009">
+<testsuite name="dev.aaip2lite.ChatPolicyTest" tests="7" skipped="0" failures="0" errors="0" timestamp="2026-12-23T20:08:49" hostname="runnervmee2he" time="0.006">
   <properties/>
-  <testcase name="smallTalkHasShortPrompt" classname="dev.aaip2lite.ChatPolicyTest" time="0.003"/>
-  <testcase name="greetingPrefixIsNotMisclassified" classname="dev.aaip2lite.ChatPolicyTest" time="0.001"/>
+  <testcase name="smallTalkHasShortPrompt" classname="dev.aaip2lite.ChatPolicyTest" time="0.001"/>
+  <testcase name="greetingPrefixIsNotMisclassified" classname="dev.aaip2lite.ChatPolicyTest" time="0.0"/>
   <testcase name="conversationIsNotForcedSearch" classname="dev.aaip2lite.ChatPolicyTest" time="0.0"/>
-  <testcase name="rejectInsecureOrCredentialed" classname="dev.aaip2lite.ChatPolicyTest" time="0.0"/>
-  <testcase name="greetingsNeverSearch" classname="dev.aaip2lite.ChatPolicyTest" time="0.003"/>
+  <testcase name="rejectInsecureOrCredentialed" classname="dev.aaip2lite.ChatPolicyTest" time="0.001"/>
+  <testcase name="greetingsNeverSearch" classname="dev.aaip2lite.ChatPolicyTest" time="0.001"/>
   <testcase name="customEndpointAndQuery" classname="dev.aaip2lite.ChatPolicyTest" time="0.001"/>
   <testcase name="defaultsAndRootMigration" classname="dev.aaip2lite.ChatPolicyTest" time="0.0"/>
   <system-out><![CDATA[]]></system-out>

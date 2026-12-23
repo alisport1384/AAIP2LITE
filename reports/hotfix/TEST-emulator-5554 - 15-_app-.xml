@@ -1,0 +1,10 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<testsuite name="dev.aaip2lite.OfflineArithmeticUiTest" tests="2" failures="0" errors="0" skipped="0" time="17.97" timestamp="2026-12-23T20:15:10" hostname="localhost">
+  <properties>
+    <property name="device" value="emulator-5554 - 15" />
+    <property name="flavor" value="" />
+    <property name="project" value=":app" />
+  </properties>
+  <testcase name="actualButtonShowsVerifiedArithmeticOfflineWithoutLoadedModel" classname="dev.aaip2lite.OfflineArithmeticUiTest" time="10.794" />
+  <testcase name="screenshotDateAlsoWorksWithNoModelAndAlwaysWeb" classname="dev.aaip2lite.OfflineArithmeticUiTest" time="3.925" />
+</testsuite>
