@@ -5,7 +5,7 @@ public final class Net {
   URL url=new URL(address);
   for(int hop=0;hop<6;hop++){
    if(!url.getProtocol().equals("https")&&!(url.getProtocol().equals("http")&&url.getHost().equals("127.0.0.1")&&url.getPort()==8765))throw new IOException("نشانی شبکه مجاز نیست");
-   HttpURLConnection c=(HttpURLConnection)url.openConnection();c.setInstanceFollowRedirects(false);c.setConnectTimeout(15000);c.setReadTimeout(45000);c.setRequestMethod(method);c.setRequestProperty("Accept","application/json");
+   HttpURLConnection c=(HttpURLConnection)url.openConnection();c.setInstanceFollowRedirects(false);c.setConnectTimeout(15000);c.setReadTimeout(45000);c.setRequestMethod(method);c.setRequestProperty("Accept","application/json");c.setRequestProperty("User-Agent","Mozilla/5.0 (Android) AAIP2LITE/0.1.1");
    if(!token.isEmpty()&&(url.getHost().equals("huggingface.co")||(url.getHost().equals("127.0.0.1")&&url.getPort()==8765)))c.setRequestProperty("Authorization","Bearer "+token);
    if(body!=null){c.setDoOutput(true);c.setRequestProperty("Content-Type",url.getPath().contains("/commit/")?"application/x-ndjson":"application/json");try(OutputStream o=c.getOutputStream()){o.write(body.getBytes(StandardCharsets.UTF_8));}}
    int code=c.getResponseCode();

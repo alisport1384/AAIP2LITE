@@ -6,7 +6,7 @@ Native Java Android application with a pinned llama.cpp JNI CPU backend. Experim
 
 ## Included
 - Workspace-first Persian UI; persistent imported core + critic GGUF; automatic load on subsequent launches. CPU-only, bounded context, separate core/LoRA critic passes using one shared model allocation.
-- Mandatory web evidence before each chat, EdgeSearch primary (user-configured HTTPS endpoint), Tavily fallback (optional user key), explicit failure when neither works. Exact EdgeSearch deployment/response compatibility remains to be verified.
+- Optional web tool: automatic mode starts with the model, not search. Greetings never search. Always-web and offline-web modes are selectable. EdgeSearch has a tested default HTTPS API and editable address; root URLs are normalized to /api/v1/search; Tavily remains optional fallback. Search failure no longer blocks conversation.
 - Bounded validated local tools: file list/read/write with backups, calculator, SVG image output, memory proposals/search. Up to four tool turns; mutation/shell/network-heavy tools need user confirmation. JSON request parsing is NOT proof of correct tool selection.
 - Durable workspace chat; short recent-history inclusion; local memory in SQLite; separate HF read source and private writable app-memory dataset. Android Keystore protects saved tokens; none are packaged in APK or given to the model.
 - Optional authenticated loopback Python/Termux bridge: Git clone/status/diff, approved bash/Python commands, OCR via Tesseract, Pillow image operations, SymPy, and **free local stable-diffusion.cpp image generation** when configured. Capabilities report only installed tools.
@@ -34,9 +34,12 @@ CI builds ARM64 and ARMv7; artifacts contain APK + lint evidence. A successful b
 ## Phone setup
 1. Install APK (Android8+), choose/create English-ID workspace.
 2. Settings → import matching core GGUF and critic LoRA GGUF once; tap launch. Files remain until app removal. Wrong/unsupported files fail visibly.
-3. Set EdgeSearch HTTPS search endpoint; optional Tavily fallback key. Before every message internet evidence is required; this is not an offline-chat mode.
+3. EdgeSearch API is configured by default; settings allow changing it and running a real connectivity test. Web mode defaults to automatic (model requests web.search when needed), with always-web and web-off options. Greetings do not search. Critic reviews after the core answer, capped at 20 seconds/32 tokens, can be disabled and never withholds an answer. Core generation has a 120-second deadline. Status displays real prompt/output token counters; CPU callback checks deadlines during decoding.
 4. External read-only HF dataset is separate: enter owner/name, JSONL path and read token if needed. Supported fields: title, body/text/content, category. Source dataset is never written by this app.
 5. App-owned private memory target: `AliErfun/AAIP2LITE`. Enter write-capable token on device. Sync is explicit and limited to current workspace; sends pending cards, not model weights, raw history or token vault. Private repo ownership is not exclusive app identity enforcement.
 6. Optional bridge setup: [docs/TERMUX.md](docs/TERMUX.md). Free-image route details there.
 
 Progress, decisions, rejected assumptions, research and failed steps: [Activity and Checkpoint](docs/ACTIVITY-AND-CHECKPOINT-fa.md). Private repository privacy evidence: `reports/hf-private-repository.json`. Never confuse that repository with an inference Space.
+
+## 0.1.1 hotfix
+See `reports/edgesearch-live-response.json` and JVM tests for endpoint/schema/routing checks. Native timeout and core/critic behavior still need device testing with the user-selected weights; no model-derived answers are fabricated as a fallback.
